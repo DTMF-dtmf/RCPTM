@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Desbloquea tu recompensa - Amiuddd</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+            background-image: url('imagenes/fondo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1;
+        }
+        
+        .container {
+            background: rgba(37, 43, 61, 0.95);
+            padding: 24px 20px;
+            border-radius: 28px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border: 1px solid rgba(63, 74, 107, 0.5);
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            color: white;
+            margin-bottom: 8px;
+            font-size: clamp(1.5rem, 6vw, 1.8rem);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .subtitulo {
+            color: #aab7d4;
+            margin-bottom: 20px;
+            font-size: clamp(0.9rem, 4vw, 1rem);
+            line-height: 1.4;
+            padding: 0 10px;
+        }
+        
+        .recompensa-info {
+            background: linear-gradient(145deg, rgba(42, 49, 80, 0.95), rgba(31, 37, 63, 0.95));
+            padding: 16px 12px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            border: 2px dashed #ff6b8b;
+        }
+        
+        .recompensa-titulo {
+            color: #ffd966;
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: clamp(1rem, 5vw, 1.2rem);
+            letter-spacing: 0.5px;
+        }
+        
+        .recompensa-items {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            color: white;
+        }
+        
+        .recompensa-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .recompensa-item .qr-icon,
+        .recompensa-item .link-icon {
+            font-size: 2rem;
+        }
+        
+        .recompensa-item span {
+            font-size: 0.9rem;
+            color: #e0e0e0;
+        }
+        
+        .botones {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .btn {
+            padding: 16px 20px;
+            border: none;
+            border-radius: 60px;
+            font-size: clamp(1rem, 5vw, 1.2rem);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.2s ease;
+            color: white;
+            text-decoration: none;
+            width: 100%;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-youtube {
+            background: #ff0000;
+            box-shadow: 0 8px 20px rgba(255, 0, 0, 0.3);
+        }
+        
+        .btn-youtube:hover:not(.completado) {
+            background: #cc0000;
+        }
+        
+        .btn-youtube.completado {
+            background: #00a86b;
+            opacity: 0.9;
+            pointer-events: none;
+            box-shadow: 0 8px 20px rgba(0, 168, 107, 0.3);
+        }
+        
+        .btn-instagram {
+            background: linear-gradient(45deg, #f09433, #d62976, #962fbf, #4f5bd5);
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+            box-shadow: 0 8px 20px rgba(214, 41, 118, 0.4);
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .btn-instagram:hover:not(.completado) {
+            opacity: 0.95;
+        }
+        
+        .btn-instagram.completado {
+            background: #00a86b;
+            opacity: 0.9;
+            pointer-events: none;
+            animation: none;
+            box-shadow: 0 8px 20px rgba(0, 168, 107, 0.3);
+        }
+        
+        .btn-recompensa {
+            background: #3a4258;
+            border: 2px solid #5d6b8f;
+            color: #a5b3d1;
+            margin-top: 8px;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        .btn-recompensa.desbloqueado {
+            background: #00c851;
+            border-color: #00e676;
+            color: white;
+            opacity: 1;
+            pointer-events: auto;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 200, 81, 0.3);
+        }
+        
+        .btn-recompensa.desbloqueado:active {
+            transform: scale(0.98);
+        }
+        
+        .contador {
+            color: #8e9ac0;
+            margin: 16px 0 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        
+        .whatsapp-burbuja {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 400px;
+            margin-top: 10px;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .btn-whatsapp-telefono {
+            background: #25D366;
+            color: white;
+            padding: 18px 24px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            text-decoration: none;
+            width: 100%;
+            position: relative;
+            border: 2px solid white;
+        }
+        
+        .btn-whatsapp-telefono:hover {
+            background: #20b859;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.5);
+        }
+        
+        .btn-whatsapp-telefono:active {
+            transform: translateY(0);
+        }
+        
+        .btn-whatsapp-telefono i {
+            font-size: 1.8rem;
+        }
+        
+        .burbuja-mensaje {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            color: #075E54;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 2px solid #25D366;
+            animation: bounce 2s infinite;
+            z-index: 3;
+        }
+        
+        .burbuja-mensaje::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid white;
+        }
+        
+        .burbuja-mensaje::before {
+            content: '';
+            position: absolute;
+            bottom: -13px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 11px solid transparent;
+            border-right: 11px solid transparent;
+            border-top: 11px solid #25D366;
+            z-index: -1;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+        
+        .mobile-tooltip {
+            display: none;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            border: 1px solid #ff6b8b;
+        }
+        
+        @media (max-width: 480px) {
+            .mobile-tooltip {
+                display: block;
+            }
+            
+            .container {
+                padding: 20px 16px;
+            }
+            
+            .btn {
+                padding: 14px 16px;
+            }
+            
+            .recompensa-item .qr-icon,
+            .recompensa-item .link-icon {
+                font-size: 1.8rem;
+            }
+            
+            .burbuja-mensaje {
+                font-size: 0.8rem;
+                padding: 6px 16px;
+                top: -25px;
+            }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 16px;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: #2a3150;
+            padding: 24px 20px;
+            border-radius: 32px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            border: 3px solid #ff6b8b;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+            position: relative;
+            z-index: 2001;
+            animation: modalAppear 0.3s ease;
+        }
+        
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .modal h3 {
+            color: #ffd966;
+            font-size: clamp(1.5rem, 7vw, 2rem);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .qr-container {
+            position: relative;
+            margin: 0 auto 20px;
+            width: min(200px, 60vw);
+        }
+        
+        .qr-imagen {
+            width: 100%;
+            aspect-ratio: 1/1;
+            border: 4px solid white;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        
+        .qr-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .btn-descargar {
+            background: #3a4258;
+            color: white;
+            border: 2px solid #5d6b8f;
+            border-radius: 50px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s;
+            width: 100%;
+            margin-top: 5px;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        
+        .btn-descargar:active {
+            background: #4f5a7a;
+            transform: scale(0.98);
+        }
+        
+        .btn-descargar i {
+            font-size: 1.2rem;
+        }
+        
+        .qr-imagen .error-mensaje {
+            color: #ff6b8b;
+            font-size: 0.9rem;
+            padding: 15px;
+            display: none;
+        }
+        
+        .qr-imagen.error .error-mensaje {
+            display: block;
+        }
+        
+        .qr-imagen.error img {
+            display: none;
+        }
+        
+        .url-container {
+            background: #1f253f;
+            padding: 12px 16px;
+            border-radius: 60px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 2px solid #5d6b8f;
+            gap: 10px;
+        }
+        
+        .url-text {
+            color: #00e0ff;
+            font-size: 0.85rem;
+            word-break: break-all;
+            text-align: left;
+            flex: 1;
+        }
+        
+        .btn-copiar {
+            background: #00c851;
+            border: none;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            white-space: nowrap;
+            font-size: 0.9rem;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        
+        .btn-copiar:active {
+            background: #00a84b;
+            transform: scale(0.95);
+        }
+        
+        .btn-copiar.copiado {
+            background: #ff6b8b;
+        }
+        
+        .btn-cerrar {
+            background: #3a4258;
+            border: 2px solid #5d6b8f;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 8px;
+            width: 100%;
+            font-size: 1rem;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        
+        .btn-cerrar:active {
+            background: #4f5a7a;
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🎁 Contenido Exclusivo</h2>
+        <p class="subtitulo">Completa los 2 pasos y desbloquea tu recompensa</p>
+        
+        <div class="recompensa-info">
+            <div class="recompensa-titulo">✨ OBTENDRÁS: ✨</div>
+            <div class="recompensa-items">
+                <div class="recompensa-item">
+                    <div class="qr-icon">📱</div>
+                    <span>Código QR</span>
+                </div>
+                <div class="recompensa-item">
+                    <div class="link-icon">🔗</div>
+                    <span>Link secreto</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="botones">
+            <a href="https://www.youtube.com/@Amiuddd" 
+               id="btnYoutube" 
+               class="btn btn-youtube" 
+               target="_blank"
+               onclick="return marcarCompletado('youtube')">
+                <span>📺</span> Suscribirme a YouTube
+            </a>
+            
+            <a href="https://www.instagram.com/amaro_amiud/" 
+               id="btnInstagram" 
+               class="btn btn-instagram" 
+               target="_blank"
+               onclick="return marcarCompletado('instagram')">
+                <span>📷</span> Seguir en Instagram
+            </a>
+            
+            <div class="mobile-tooltip">
+                👆 En tu celular se abrirá la aplicación automáticamente
+            </div>
+        </div>
+        
+        <div class="contador" id="contador">Tareas completadas: 0/2</div>
+        
+        <button id="btnRecompensa" class="btn btn-recompensa" onclick="abrirModalRecompensa()">
+            <span>🔒</span> Recompensa bloqueada
+        </button>
+    </div>
+
+    <a href="https://wa.me/51950196501?text=Quiero%20personalizado%2C%20m%C3%A1s%20informaci%C3%B3n" 
+       class="whatsapp-burbuja" 
+       target="_blank">
+        <div class="btn-whatsapp-telefono">
+            <div class="burbuja-mensaje">
+                📞 ¿Personalizado? ¡Haz clic!
+            </div>
+            <span>📱</span> Pedir personalizado
+            <span style="font-size: 1.5rem;">💬</span>
+        </div>
+    </a>
+
+    <div id="modalRecompensa" class="modal" onclick="if(event.target===this) cerrarModal()">
+        <div class="modal-content">
+            <h3>📱 Código QR</h3>
+            
+            <div class="qr-container">
+                <div class="qr-imagen" id="qrContainer">
+                    <img id="qrImg" src="" alt="Código QR" onerror="mostrarErrorQR()">
+                    <div class="error-mensaje">
+                        ❌ No se pudo cargar la imagen QR<br>
+                        <span style="font-size:0.8rem;">Verifica la ruta de la imagen</span>
+                    </div>
+                </div>
+                
+                <button id="btnDescargarQR" class="btn-descargar" onclick="descargarQR()">
+                    ⬇️ Descargar QR
+                </button>
+            </div>
+            
+            <div class="url-container">
+                <span id="urlText" class="url-text">https://dtmf-dtmf.github.io/TM-/</span>
+                <button id="btnCopiar" class="btn-copiar" onclick="copiarURL()">Copiar</button>
+            </div>
+            
+            <button class="btn-cerrar" onclick="cerrarModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        let tareas = {
+            youtube: false,
+            instagram: false
+        };
+
+        const RUTA_IMAGEN_FONDO = "imagenes/fondo.jpg";
+        const RUTA_IMAGEN_QR = "imagenes/mi-qr.jpg";
+        const URL_RECOMPENSA = "https://dtmf-dtmf.github.io/TM-/";
+        const NOMBRE_ARCHIVO_QR = "codigo-qr-amiud.png";
+
+        function marcarCompletado(red) {
+            if (!tareas[red]) {
+                // Pequeño retraso para asegurar que se abrió el enlace
+                setTimeout(() => {
+                    if (red === 'youtube' && !tareas.youtube) {
+                        tareas.youtube = true;
+                        const btn = document.getElementById('btnYoutube');
+                        btn.classList.add('completado');
+                        btn.innerHTML = '<span>✅</span> YouTube completado ✓';
+                        btn.onclick = null;
+                        btn.removeAttribute('onclick');
+                        btn.removeAttribute('target');
+                        btn.href = '#';
+                    }
+                    
+                    if (red === 'instagram' && !tareas.instagram) {
+                        tareas.instagram = true;
+                        const btn = document.getElementById('btnInstagram');
+                        btn.classList.add('completado');
+                        btn.innerHTML = '<span>✅</span> Instagram completado ✓';
+                        btn.onclick = null;
+                        btn.removeAttribute('onclick');
+                        btn.removeAttribute('target');
+                        btn.href = '#';
+                    }
+                    
+                    actualizarEstado();
+                }, 1000);
+            }
+            return true; // Permite que el enlace se abra
+        }
+
+        function actualizarEstado() {
+            const completadas = (tareas.youtube ? 1 : 0) + (tareas.instagram ? 1 : 0);
+            document.getElementById('contador').innerText = `Tareas completadas: ${completadas}/2`;
+            
+            if (tareas.youtube && tareas.instagram) {
+                const btnRec = document.getElementById('btnRecompensa');
+                btnRec.classList.add('desbloqueado');
+                btnRec.innerHTML = '<span>🎉</span> ¡Ver mi QR y Link!';
+            }
+        }
+
+        function mostrarErrorQR() {
+            const container = document.getElementById('qrContainer');
+            container.classList.add('error');
+            console.error('Error: No se pudo cargar la imagen QR');
+        }
+
+        function descargarQR() {
+            const qrImg = document.getElementById('qrImg');
+            const btnDescargar = document.getElementById('btnDescargarQR');
+            
+            if (!qrImg.src || qrImg.src.includes('undefined') || qrImg.naturalHeight === 0) {
+                alert('❌ No hay una imagen QR válida para descargar');
+                return;
+            }
+
+            const textoOriginal = btnDescargar.innerHTML;
+            btnDescargar.innerHTML = '⏳ Descargando...';
+            btnDescargar.disabled = true;
+
+            try {
+                const enlace = document.createElement('a');
+                enlace.href = qrImg.src;
+                enlace.download = NOMBRE_ARCHIVO_QR;
+                document.body.appendChild(enlace);
+                enlace.click();
+                document.body.removeChild(enlace);
+
+                setTimeout(() => {
+                    btnDescargar.innerHTML = textoOriginal;
+                    btnDescargar.disabled = false;
+                }, 1000);
+            } catch (error) {
+                alert('Error al descargar la imagen');
+                btnDescargar.innerHTML = textoOriginal;
+                btnDescargar.disabled = false;
+            }
+        }
+
+        function abrirModalRecompensa() {
+            if (tareas.youtube && tareas.instagram) {
+                const qrImg = document.getElementById('qrImg');
+                const qrContainer = document.getElementById('qrContainer');
+                
+                qrContainer.classList.remove('error');
+                qrImg.src = RUTA_IMAGEN_QR + '?t=' + new Date().getTime();
+                document.getElementById('urlText').innerText = URL_RECOMPENSA;
+                
+                document.getElementById('modalRecompensa').classList.add('active');
+                document.body.style.overflow = 'hidden';
+                
+                setTimeout(() => {
+                    if (!qrImg.complete || qrImg.naturalHeight === 0) {
+                        mostrarErrorQR();
+                    }
+                }, 1000);
+            } else {
+                alert('Primero completa los 2 pasos 😊');
+            }
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalRecompensa').classList.remove('active');
+            document.body.style.overflow = '';
+            
+            const btnCopiar = document.getElementById('btnCopiar');
+            btnCopiar.innerText = 'Copiar';
+            btnCopiar.classList.remove('copiado');
+            
+            const btnDescargar = document.getElementById('btnDescargarQR');
+            btnDescargar.innerHTML = '⬇️ Descargar QR';
+            btnDescargar.disabled = false;
+        }
+
+        function copiarURL() {
+            const urlText = document.getElementById('urlText').innerText;
+            
+            navigator.clipboard.writeText(urlText).then(() => {
+                const btnCopiar = document.getElementById('btnCopiar');
+                btnCopiar.innerText = '✓ Copiado';
+                btnCopiar.classList.add('copiado');
+                
+                setTimeout(() => {
+                    btnCopiar.innerText = 'Copiar';
+                    btnCopiar.classList.remove('copiado');
+                }, 2000);
+            }).catch(err => {
+                prompt('Copia este enlace:', urlText);
+            });
+        }
+
+        document.body.style.backgroundImage = `url('${RUTA_IMAGEN_FONDO}')`;
+    </script>
+</body>
+</html>
